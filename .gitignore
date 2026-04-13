@@ -1,0 +1,45 @@
+# Job Autopilot - Git Ignore
+
+# Dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Data
+data/
+*.csv
+*.json
+
+# Secrets
+config/secrets.yaml
+.env
+.env.local
+
+# Screenshots
+data/screenshots/
+*.png
+*.jpg
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+ui/.next/
+*.lock
+package-lock.json
+!backend/package-lock.json
+!ui/package-lock.json
+!node_modules/**/package-lock.json
+
+# Backup files
+*.backup-*

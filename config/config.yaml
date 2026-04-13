@@ -1,0 +1,289 @@
+# ============================================
+# CONFIGURACIÓN PRINCIPAL - Job Autopilot
+# ============================================
+
+# ============================================
+# PERFIL COMPLETO - XAVIER AGUILAR
+# ============================================
+
+profile:
+  name: "Xavier Aguilar"
+  email: "kevinjkevps4@gmail.com"
+  phone: "+593985295277"
+  location: "Quito, Ecuador"
+  linkedin_url: "https://linkedin.com/in/xavier-aguilar"
+  
+  # Skills técnicos
+  skills:
+    - "Java"
+    - "Python"
+    - "Kotlin"
+    - "C++"
+    - "Spring Boot"
+    - "APIs REST"
+    - "HTML"
+    - "CSS"
+    - "JavaScript"
+    - "Node.js"
+    - "Vue.js"
+    - "React"
+    - "Android"
+    - "Microsoft Azure"
+    - "Firebase"
+    - "Docker"
+    - "Git"
+    - "n8n"
+    - "Make"
+    - "Webhooks"
+    - "PostgreSQL"
+    - "Power BI"
+    - "Excel"
+    - "JUnit"
+    - "Postman"
+    - "Testing manual"
+  
+  # Idiomas
+  languages:
+    Spanish: "Nativo"
+    English: "Intermedio"
+  
+  # Educación
+  education:
+    - "Ingeniero en Computación - Universidad Central del Ecuador"
+  
+  # Experiencia
+  experience_years: "2 años"
+  experience_role: "Desarrollador Full Stack Freelance - APIs, aplicaciones web, móviles y de escritorio"
+  
+  # Disponibilidad
+  availability: "Disponibilidad inmediata, full time y adaptable a horarios"
+  
+  # Expectativa salarial
+  expected_salary: "1000"
+  currency: "USD"
+
+# Rutas a tus CVs
+cv:
+  spanish: "C:/Users/XaviXPC/Downloads/Xavier Aguilar CV.pdf"
+  english: "C:/Users/XaviXPC/Documents/Profesional/Documentos personales/Xavier Aguilar ECV.pdf"
+
+# ============================================
+# CONFIGURACIÓN POR PLATAFORMA
+# ============================================
+
+search:
+  # --- LINKEDIN ---
+  linkedin:
+    enabled: true
+    keywords:
+      - "Full Stack Developer"
+      - "Backend Developer"
+      - "Frontend Developer"
+      - "Python Developer"
+      - "JavaScript Developer"
+      - "React Developer"
+      - "QA Automation"
+      - "Data Analyst"
+      - "Software Engineer"
+    location: "Quito, Ecuador"
+    remote_only: false
+    easy_apply_only: true
+    
+  # --- INDEED ---
+  indeed:
+    enabled: true
+    keywords:
+      - "Full Stack Developer"
+      - "Backend Developer"
+      - "Frontend Developer"
+      - "Python Developer"
+      - "JavaScript Developer"
+      - "React Developer"
+      - "QA Automation"
+      - "Data Analyst"
+      - "Software Engineer"
+    location: "Remote"
+    radius: 100
+    country: "us"
+    
+  # --- COMPUTRABAJO --- (Ecuador)
+  computrabajo:
+    enabled: true
+    keywords:
+      - "Desarrollador Python"
+      - "Desarrollador Full Stack"
+      - "Backend"
+      - "Desarrollador JavaScript"
+      - "Desarrollador React"
+    country: "ec"
+    
+  # --- MULTITRABAJO --- (Ecuador)
+  multitrabajo:
+    enabled: true
+    keywords:
+      - "Desarrollador"
+      - "Desarrollo"
+      - "Software"
+      - "Tecnologia"
+      - "Programador"
+    country: "ec"
+
+# ============================================
+# FILTROS GLOBALES
+# ============================================
+
+filters:
+  max_days_old: 7
+  exclude_companies: []
+  remote: false
+  exclude_keywords: []
+
+# ============================================
+# CONFIGURACIÓN DEL BOT
+# ============================================
+
+bot:
+  delay_between_applications: 30
+  max_applications_per_day: 15
+  # true = no abre ventana externa; Playwright corre Chromium en segundo plano.
+  # Para depurar visualmente, cambiar a false temporalmente.
+  headless: true
+  viewport: "mobile"
+  screenshot_on_error: true
+  screenshot_folder: "data/screenshots"
+  log_folder: "logs"
+  log_level: "info"
+
+# ============================================
+# MODOS DE POSTULACION
+# ============================================
+
+application:
+  # Valores soportados:
+  # - semi: completa la postulacion y espera confirmacion humana
+  # - automatic: completa y envia si pasan los guardrails
+  mode: "automatic"
+  guardrails:
+    block_required_empty_fields: false  # Cambiar a true para mayor seguridad
+    allowed_platforms:
+      - "linkedin"
+      - "indeed"
+    blocking_text:
+      - "captcha"
+      - "checkpoint"
+      - "security check"
+      - "verify you are human"
+      - "prove you are human"
+      - "unusual activity"
+      - "verificacion"
+      - "verificación"
+      - "comprueba que eres humano"
+      - "actividad inusual"
+
+# ============================================
+# RESPUESTAS PARA FORMULARIOS
+# ============================================
+
+screening_answers:
+  # Preguntas comunes en inglés
+  are_you_legally_eligible_to_work: "Yes"
+  will_you_require_sponsorship: "No"
+  years_of_experience: "2"
+  expected_salary: "1000"
+  minimum_salary: "1000"
+  availability: "Inmediata, full time y adaptable a horarios"
+  
+  # Skills principales
+  primary_skills: "Java, Python, React, Node.js, Spring Boot, PostgreSQL, Docker"
+  
+  # Idiomas
+  languages: "Español (Nativo), Inglés (Intermedio)"
+  
+  # Educación
+  education: "Ingeniero en Computación - Universidad Central del Ecuador"
+  
+  # Preguntas en español
+  tienes_licencia_de_conducir: "Sí"
+  disponibilidad_inmediata: "Sí"
+  tienes_autorizacion_trabajar: "Sí"
+  requieres_patrocinio: "No"
+
+screening_profile:
+  location:
+    country: "Ecuador"
+    city: "Quito"
+    preferred_locations:
+      - "Quito, Ecuador"
+      - "Remoto desde Quito, Ecuador"
+    remote_from: "Quito, Ecuador"
+    willing_relocate_with_visa_support: "Sí"
+  compensation:
+    expected_monthly_usd: "1000"
+    minimum_monthly_usd: "1000"
+    negotiable_answer: "1000 negociable"
+  availability:
+    immediate: "Sí"
+    full_time: "Sí"
+    adapt_to_any_schedule: "Sí"
+    can_work_8_hours: "Sí"
+    can_work_40_hours: "Sí"
+    can_work_quito: "Sí"
+    can_work_remote: "Sí"
+  authorization:
+    ecuadorian: "Sí"
+    authorized_ecuador: "Sí"
+    has_visa: "No"
+    needs_visa_for_relocation: "Sí"
+    can_relocate_if_company_supports_visa: "Sí"
+  experience:
+    default_years: "2"
+    freelancer_years: "2"
+    role: "Desarrollador Full Stack Freelance"
+    scope: "Desarrollo full stack, APIs, aplicaciones web, aplicaciones móviles, aplicaciones de escritorio, QA y análisis de datos."
+    answer_two_years_for_any_tool: true
+    apply_even_if_more_years_required: true
+    areas:
+      backend: "2"
+      frontend: "2"
+      fullstack: "2"
+      qa: "2"
+      data_analysis: "2"
+      apis: "2"
+      mobile: "2"
+      desktop: "2"
+      java: "2"
+      python: "2"
+      kotlin: "2"
+      cpp: "2"
+      spring_boot: "2"
+      javascript: "2"
+      node: "2"
+      vue: "2"
+      react: "2"
+      android: "2"
+      azure: "2"
+      firebase: "2"
+      docker: "2"
+      git: "2"
+      postgresql: "2"
+      sql: "2"
+      power_bi: "2"
+      excel: "2"
+      testing: "2"
+  certifications:
+    ai_development: "Certificado en Desarrollo con IA - Big School, academia de España"
+  role_targets:
+    - "Backend"
+    - "Frontend"
+    - "Full Stack"
+    - "QA"
+    - "Análisis de datos"
+    - "Software Engineering"
+  cv_strategy:
+    english_cv_for_english_jobs: true
+    english_cv_filename: "Xavier Aguilar ECV.pdf"
+    english_cv_folder: "C:/Users/XaviXPC/Documents/Profesional/Documentos personales"
+
+default_answers:
+  cover_letter: "Dear Hiring Manager, I am very interested in this opportunity. I am an Ecuadorian Full Stack Developer based in Quito with 2 years of freelance experience building APIs, web applications, mobile applications, and desktop applications. I have experience across backend, frontend, QA, data analysis, Java, Python, React, Node.js, Spring Boot, PostgreSQL, Docker, Azure, and Firebase. I am available full time, can adapt to different schedules, and am open to remote roles from Quito or relocation if the company supports the visa process. I also hold an AI Development certificate from Big School, an academy from Spain. Best regards."
+  cover_letter_es: "Estimado/a responsable de RRHH, me interesa mucho esta oportunidad. Soy desarrollador Full Stack ecuatoriano, vivo en Quito y cuento con 2 años de experiencia freelance desarrollando APIs, aplicaciones web, móviles y de escritorio. Tengo experiencia en backend, frontend, QA, análisis de datos, Java, Python, React, Node.js, Spring Boot, PostgreSQL, Docker, Azure y Firebase. Tengo disponibilidad full time, me adapto a distintos horarios y estoy abierto a roles remotos desde Quito o reubicación si la empresa apoya el proceso de visa. Además cuento con certificación en Desarrollo con IA de Big School, academia de España. Saludos cordiales."

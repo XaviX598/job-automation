@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Autopilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section id="loginView" class="auth-screen">
+      <form id="loginForm" class="auth-card">
+        <p class="eyebrow">Job Autopilot</p>
+        <h1>Iniciar sesi?n</h1>
+        <p class="muted">Entr? con tu cuenta local para guardar tus portales y sesiones por usuario.</p>
+        <label>
+          Usuario o email
+          <input id="authUsername" type="text" autocomplete="username" placeholder="xavier" required />
+        </label>
+        <label>
+          Contrase?a
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <button type="submit">Entrar</button>
+        <p id="authStatus" class="hint">Si el usuario no existe, se crea autom?ticamente en esta m?quina.</p>
+      </form>
+    </section>
+
+    <main id="appShell" class="shell hidden">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Job Autopilot</p>
+          <h1>Panel de postulaciones</h1>
+          <p class="muted">Control? b?squeda, sesiones de portales y postulaciones desde una sola pantalla.</p>
+        </div>
+        <div class="status-card">
+          <span id="healthDot" class="dot"></span>
+          <div>
+            <strong id="healthText">Conectando...</strong>
+            <small id="configSummary">Leyendo configuraci?n</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="themeToggleBtn" class="secondary" type="button">Tema claro</button>
+          <button id="logoutBtn" class="secondary" type="button">Salir</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card emphasis-card">
+          <h2>Control</h2>
+          <label>
+            Plataforma
+            <select id="platform">
+              <option value="all">Todas</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="indeed">Indeed</option>
+              <option value="computrabajo">Computrabajo</option>
+              <option value="multitrabajo">Multitrabajo</option>
+            </select>
+          </label>
+
+          <label>
+            Modo
+            <select id="mode">
+              <option value="automatic">Autom?tico</option>
+              <option value="semi">Semi-autom?tico</option>
+            </select>
+          </label>
+
+          <label>
+            L?mite de postulaciones
+            <input id="limit" type="number" min="1" max="50" value="1" />
+          </label>
+
+          <div class="actions">
+            <button id="searchBtn" class="danger" type="button">Buscar y postular</button>
+            <button id="stopBtn" class="secondary" type="button">Detener</button>
+          </div>
+          <p class="hint">Si quer?s que env?e, us? modo autom?tico. Semi s?lo prepara y deja en revisi?n.</p>
+        </article>
+
+        <article class="card">
+          <h2>Resumen</h2>
+          <div id="stats" class="stats"></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>Portales de trabajo</h2>
+            <p class="muted">Inici? sesi?n una vez por portal. Si ya est? confirmada, el bot?n desaparece y queda marcado como sesi?n iniciada.</p>
+          </div>
+        </div>
+        <div id="portalList" class="portal-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>Perfil de postulaci?n</h2>
+            <p class="muted">Estos datos alimentan las respuestas autom?ticas de ingenier?a/computaci?n y los dos CVs.</p>
+          </div>
+          <button id="saveProfileBtn" class="secondary" type="button">Guardar perfil</button>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <fieldset>
+            <legend>Datos personales</legend>
+            <label>Nombre completo <input id="profileName" type="text" autocomplete="name" /></label>
+            <label>Email <input id="profileEmail" type="email" autocomplete="email" /></label>
+            <label>Tel?fono <input id="profilePhone" type="text" autocomplete="tel" /></label>
+            <label>Ubicaci?n base <input id="profileLocation" type="text" placeholder="Quito, Ecuador" /></label>
+            <label>LinkedIn <input id="profileLinkedin" type="url" placeholder="https://www.linkedin.com/in/..." /></label>
+            <label>
+              Documento de identidad <span class="optional">(opcional, no lo inventamos)</span>
+              <input id="profileNationalId" type="text" autocomplete="off" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>CVs</legend>
+            <label>
+              CV en espa?ol
+              <input id="cvSpanish" type="file" accept="application/pdf,.pdf" />
+              <small id="cvSpanishCurrent">Sin CV configurado</small>
+            </label>
+            <label>
+              CV en ingl?s
+              <input id="cvEnglish" type="file" accept="application/pdf,.pdf" />
+              <small id="cvEnglishCurrent">Sin CV configurado</small>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Preguntas de ingenier?a/computaci?n</legend>
+            <label>A?os de experiencia por defecto <input id="profileDefaultYears" type="number" min="0" step="1" /></label>
+            <label>Rol base <input id="profileRole" type="text" placeholder="Desarrollador Full Stack Freelance" /></label>
+            <label>
+              Alcance/experiencia t?cnica
+              <textarea id="profileScope" rows="4" placeholder="Backend, frontend, QA, APIs, datos, m?viles..."></textarea>
+            </label>
+            <label>Certificaci?n IA <input id="profileAiCertification" type="text" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Disponibilidad, salario y autorizaci?n</legend>
+            <label>Salario esperado USD <input id="profileExpectedSalary" type="number" min="0" step="1" /></label>
+            <label>Salario m?nimo USD <input id="profileMinimumSalary" type="number" min="0" step="1" /></label>
+            <label>Respuesta negociable <input id="profileNegotiableSalary" type="text" placeholder="1000 negociable" /></label>
+            <label>Full time <input id="profileFullTime" type="text" placeholder="S?" /></label>
+            <label>Adaptaci?n a horarios <input id="profileAnySchedule" type="text" placeholder="S?" /></label>
+            <label>Disponibilidad inmediata <input id="profileImmediate" type="text" placeholder="S?" /></label>
+            <label>Autorizado para trabajar en Ecuador <input id="profileAuthorizedEcuador" type="text" placeholder="S?" /></label>
+            <label>Tiene visa <input id="profileHasVisa" type="text" placeholder="No" /></label>
+            <label>Reubicaci?n con apoyo de visa <input id="profileRelocate" type="text" placeholder="S?" /></label>
+          </fieldset>
+
+          <p id="profileStatus" class="hint">Los cambios se guardan en config/config.yaml.</p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>Ejecuci?n</h2>
+          <button id="refreshBtn" class="secondary" type="button">Refrescar</button>
+        </div>
+        <div id="runSummary" class="run-summary">Sin tareas activas.</div>
+        <pre id="logs" class="logs"></pre>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>?ltimas postulaciones</h2>
+          <button id="clearRecentBtn" class="secondary danger-outline" type="button">Limpiar</button>
+        </div>
+        <div id="recent" class="recent"></div>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
